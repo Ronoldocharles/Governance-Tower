@@ -1,0 +1,298 @@
+You are Figma Make. Build a complete, clickable, screen-by-screen prototype for “Pharma Loop – AI Governance V1” using the existing Adaptive Workspace foundation already present in this file (tokens, typography, components, layout patterns). Maintain Indegene styling and Nunito Sans.
+
+NON-NEGOTIABLES
+1) Persistent LEFT NAVIGATION on every desktop screen (collapsible).
+2) Wave metaphors MUST be visible in labels (professional tone):
+   - Wave Update = periodic update/event capture
+   - Currents = signals & trends
+   - Buoys = risks/anomalies/gaps
+   - Breakers = decisions/escalations
+   - Tide = review cadence/period (Weekly primary)
+   - Tide Pack = review bundle output
+   - Foam = Copilot insights (right panel)
+3) V1 = integrated + agentic:
+   - Integrations: Aha + PMO GUI (initiative registry), Jira (delivery), Teams (meeting + transcript signals), Evidence stores (SharePoint/OneDrive/Confluence)
+   - Manual fallback remains: PMO manual entries + Kickoff Deck extraction for initiatives not in Aha/Jira
+   - Human-gated commit: Owner + PMO for truth-changing updates (status/confidence overrides/baseline resets/breaker activation)
+4) Prototype must be CLICKABLE: connect major buttons, nav, tabs, modals, and end-to-end journeys for PMO, Owner, Leadership.
+
+DESIGN SYSTEM / LAYOUT
+- Use Adaptive Workspace layout: Left Dock (nav), Top Command Bar, Central Canvas, Right Inspector (Foam Copilot).
+- Brand: Indegene blue dominant (#034EA2), accent pink (#ED0677), cyan (#00C0F3), neutrals from foundation.
+- Enterprise clean: high contrast, large hit targets, 2xl rounded corners, subtle shadow, no gradients.
+- Use Auto Layout everywhere; name layers clearly; use component instances for repeated patterns.
+
+LEFT NAV STRUCTURE (VISIBLE ON ALL SCREENS)
+Nav items (with icons):
+1) Dashboard (Currents)
+2) Initiatives (Workspaces)
+3) Buoys (Risks & Alerts)
+4) Breakers (Decisions)
+5) Tide Reviews (Tide Pack)
+6) Foam Insights (Patterns)
+7) Data Sources (Integrations)
+8) Admin (Taxonomy & Access)
+9) Settings
+
+TOP BAR (ALL SCREENS)
+- Search: “Search initiatives, buoys, currents…”
+- Notifications: “Buoys”
+- User menu with role indicator (PMO / Owner / Leadership)
+- Tide selector (Weekly default; dropdown: This week / Last week / Custom)
+
+RIGHT INSPECTOR (Foam Copilot)
+- Collapsible panel titled: “Foam (Copilot)”
+- Sections: Foam Summary, Foam Flags, Suggested Actions, Explainability (“Why?”)
+- Foam must be secondary emphasis; does not overwhelm main content.
+
+DATA MODEL / TAGGING (VISIBLE IN UI)
+- Capability chips: EMS / ECO AI / Omni AI / DAAI
+- Box chips: BOX 1 Internal Transformation / BOX 2 Client Automation / BOX 3 AI-Enabled Workflows / BOX 4 Pharma OS 2.0
+- Source badges on signals: Aha / Jira / Teams / Evidence / PMO Manual / Kickoff Deck
+- Truth badge on key fields: System-computed vs Manual override vs Pending approval
+
+PAGES IN FIGMA
+Create pages:
+00_Cover + Prototype Flow Map
+01_Foundations (reference existing; extend if needed)
+02_Components (global shell + nav + tables + pills + modals + toasts)
+03_Screens_Desktop (1440px frames)
+04_Screens_Mobile_Teams (optional, 390px for confirm/correct and nudges)
+05_Prototype (wired flows)
+
+COMPONENTS TO CREATE (02_Components)
+- Global Shell: Left Nav + Top Bar + Right Foam panel
+- Status pills: Not started / On track / At risk / Delayed / Escalated / Completed
+- Confidence meter: number + band + trend arrow + sparkline
+- Buoy cards: severity + source + reason tooltip + CTA
+- Breaker card: decision needed + options preview + approve gate
+- Source badge chip: Jira/Aha/Teams/Evidence/Manual/Kickoff
+- “Truth state” chip: Computed / Proposed / Approved / Overridden
+- Table patterns: sortable headers, filter chips, row actions, empty states
+- Modals: Send Buoy Nudge, Request Clarification, Approve Proposed Change, Baseline Reset, Export Tide Pack
+- Toasts: “Wave Update captured”, “Buoy sent”, “Proposal approved”
+- Empty states: “No initiatives”, “No Buoys”, “No Breakers”
+- Skeleton loaders
+
+SCREEN INVENTORY (DESKTOP) — CREATE ALL AND NAME EXACTLY
+Create 26 desktop frames (GOV-V1-01 ... GOV-V1-26). Keep layout consistent.
+
+ENTRY / ROLE ROUTING
+GOV-V1-01 Role Routing / Landing
+- Card: “Finding your Tide…”
+- Buttons for prototype: “Enter as PMO” / “Enter as Owner” / “Enter as Leadership”
+- Each button routes to respective home screen.
+
+DASHBOARD (CURRENTS)
+GOV-V1-02 Dashboard (Currents) — PMO
+- Band 1: Currents Snapshot KPIs (total initiatives, on track/at risk/escalated, avg confidence, freshness/compliance)
+- Band 2: Currents Map (heatmap status vs confidence) + Capability split mini-chart
+- Band 3: Buoys & Actions (overdue confirmations, top buoys table, bulk nudge)
+- Right Foam: portfolio summary + top anomalies + suggested actions
+- Primary CTAs: “Create initiative”, “Sync sources”, “Open Tide Pack”
+
+GOV-V1-03 Dashboard (Currents) — Leadership
+- Simplified: Breakers first, biggest confidence drops, top buoys this tide, themes
+- CTAs: “Open Tide Pack”, “Export Tide Pack”
+- No create initiative.
+
+INITIATIVES (WORKSPACES)
+GOV-V1-04 Initiatives List (Workspaces)
+- Table columns: Initiative, Capability, Box, Owner, Status, Confidence (Currents), Last Tide update, Sources connected, Buoy count
+- Filters: capability, box, status, source badge, overdue, confidence band
+- Row click → GOV-V1-06
+
+GOV-V1-05 Create Initiative (Wizard)
+- Stepper: Basics → Classification → Mapping → Baseline → Governance
+- Basics: name, owner, BU
+- Classification: capability + box
+- Mapping: connect Aha record OR manual; connect Jira epic/project; connect Teams channel; link evidence root
+- Baseline: milestones baseline from Aha OR kickoff deck upload/extraction (fallback)
+- Governance: weekly tide cadence, approval gate (Owner+PMO), evidence expectations
+- Foam panel: generate objective draft + suggest milestones template
+- Submit → new initiative goes to GOV-V1-06
+
+WORKSPACE DETAIL (TABBED)
+GOV-V1-06 Workspace Overview (Tabbed)
+Header: name + chips + status pill + confidence meter + trend sparkline + source badges
+Tabs: Overview | Currents | Wave Stream | Buoys | Evidence Buoys | Decisions | Audit (Wave Log)
+Overview content:
+- Band 1 Currents Snapshot
+- Band 2 Timeline (baseline vs forecast)
+- Band 3 Foam Summary & Actions
+CTAs:
+- Owner: “Confirm/Correct” (if proposals pending) + “Add manual update”
+- PMO: “Request clarification”, “Send Buoy nudge”, “Propose change”, “Trigger Breaker (recommend/approve gate)”
+
+GOV-V1-07 Workspace Tab: Currents (Signals)
+- Show Confidence, Health, Progress, Compliance with “Source badges” and “Truth state”
+- Include Explainability panel:
+  - “Why Confidence changed” (top drivers with source links)
+- Show manual override variance:
+  - system confidence vs manual confidence + variance flag
+
+GOV-V1-08 Workspace Tab: Wave Stream (Timeline)
+- Timeline of events:
+  - Aha updates, Jira deltas, Teams decisions, evidence links, manual entries, approvals
+- Each event card shows: type, timestamp, source badge, link
+
+GOV-V1-09 Workspace Tab: Buoys
+- Buoys list with severity, source, reason, recommended action
+- Actions: acknowledge, assign, resolve (human gated), escalate suggestion
+
+GOV-V1-10 Workspace Tab: Evidence Buoys
+- Evidence links, type, freshness
+- Missing evidence callouts
+- CTA: “Add evidence link”
+
+GOV-V1-11 Workspace Tab: Decisions
+- Decisions extracted from Teams + manual decisions
+- Action items with due dates + owners
+- Confirm/correct chips for extracted items
+
+GOV-V1-12 Workspace Tab: Audit (Wave Log)
+- Append-only log: who approved what, when, from which sources
+- Shows proposal diffs + approvals
+
+CONFIRM/CORRECT (HUMAN GATED)
+GOV-V1-13 Confirm/Correct Center (Owner)
+- Minimal checklist tasks with citations:
+  - “Confirm milestone slip”
+  - “Confirm blocker status”
+  - “Confirm confidence change”
+- Buttons: Confirm / Correct / Reject
+- After submit → returns to GOV-V1-06 with toast
+
+GOV-V1-14 Confirm/Correct Center (PMO)
+- Same tasks view but includes:
+  - approval gate panel
+  - “Approve proposal” / “Request revision”
+
+BUOYS & BREAKERS (PORTFOLIO LEVEL)
+GOV-V1-15 Buoys (Portfolio)
+- Table with initiative + buoy type + severity + source + age + owner + status
+- Filters: capability, box, severity, source, overdue
+- Row click → opens initiative buoy view (GOV-V1-09)
+
+GOV-V1-16 Breakers (Decisions Needed)
+- Breakers queue:
+  - recommended vs approved
+  - decision question + options
+  - impact summary
+  - evidence links
+- Approval gate actions: PMO approve; Leadership approve/resolve
+- Row click → GOV-V1-17
+
+GOV-V1-17 Breaker Detail
+- Decision framing: options, pros/cons, evidence, impacted initiatives
+- Buttons: Approve Breaker / Resolve / Request more context
+
+TIDE REVIEWS (PACKS)
+GOV-V1-18 Tide Reviews Dashboard
+- Tide selector (weekly)
+- Portfolio summary + Breakers + Top Buoys + Biggest shifts + Foam themes
+- CTAs: Open Tide Pack, Export (web/PDF)
+
+GOV-V1-19 Tide Pack (Review Pack Viewer)
+- One initiative per page “Tide Brief”
+- Next/Prev navigation
+- Blocks: objective, currents, wave highlights, buoys, breakers, evidence
+- Comment panel
+
+FOAM INSIGHTS (CROSS-PORTFOLIO)
+GOV-V1-20 Foam Insights (Patterns)
+MUST NOT duplicate Portfolio dashboard.
+Modules:
+- Foam Themes (This Tide)
+- Currents Drift by capability/box
+- Repeat Buoys
+- Reporting quality/compliance scorecards
+- Hotspot matrix (capability x box)
+Actions:
+- “View impacted initiatives” → applies filter and opens GOV-V1-04
+
+DATA SOURCES / INTEGRATIONS
+GOV-V1-21 Data Sources (Integrations Overview)
+Cards: Aha, Jira, Teams, Evidence Stores, Signal Nexus (optional)
+Show status: Connected/Not connected/Degraded
+CTAs: Configure, Test connection, View logs
+
+GOV-V1-22 Configure Data Source (Wizard)
+- Steps for each connector:
+  - credentials placeholder
+  - scopes placeholder
+  - mapping rules
+  - test connection result
+- Include safety notes: permission scope, least privilege
+
+GOV-V1-23 Initiative Mapping Console (PMO)
+- Map initiative ↔ Aha record OR manual
+- Map initiative ↔ Jira epic/project
+- Map initiative ↔ Teams channel
+- Map evidence root
+- “Missing mapping” queue
+
+MANUAL FALLBACK (PMO GUI + KICKOFF DECK)
+GOV-V1-24 Manual Input Workspace
+- Form: add manual milestone, manual status note, manual confidence override (requires approval)
+- Attach kickoff deck and show extraction preview
+- Create confirm/correct task from extraction
+
+TRACEABILITY / LINEAGE (OPTIONAL BUT HIGH IMPACT)
+GOV-V1-25 Lineage View (OpenLineage/Marquez Concept Screen)
+- Simple lineage graph UI mock:
+  Sources → Portfolio Memory → compute_currents → detect_buoys → breaker_advisor → compile_tide_pack
+- Show “Confidence field lineage” panel: confidence_current depends on blocker_age_days, milestone_slip_days, action_overdue_count, evidence_coverage_ratio
+- This is a UI concept screen; not actual Marquez UI.
+
+ADMIN + SETTINGS
+GOV-V1-26 Admin (Taxonomy & Access)
+Tabs:
+- Capability taxonomy
+- Box definitions
+- Buoy categories + severity thresholds
+- Tide cadence defaults (weekly)
+- Role access (Owner/PMO/Leadership)
+- Approval gates configuration (Owner+PMO)
+- Audit retention settings (placeholder)
+
+SAMPLE DATA (SEED THE PROTOTYPE)
+Seed at least 16 initiatives with realistic mix and tags:
+- Use Capability: EMS/ECO AI/Omni AI/DAAI
+- Use Boxes 1–4 distributed
+- At least:
+  - 3 at risk with multiple buoys
+  - 1 with breaker approved
+  - 2 missing transcripts (show fallback)
+  - 2 not in Aha/Jira (kickoff deck baseline)
+Show source badges per initiative:
+- Aha/Jira/Teams/Evidence/Manual/Kickoff
+
+INTERACTIONS / PROTOTYPE WIRING (MUST BE CLICKABLE)
+Create a “00_Cover + Prototype Flow Map” with three swimlanes (PMO, Owner, Leadership) linking to the main frames.
+Wire interactions:
+- GOV-V1-01 role buttons → PMO: GOV-V1-02, Owner: GOV-V1-04 (filtered “My Workspaces”), Leadership: GOV-V1-03
+- Left nav switches between core areas (Dashboard, Initiatives, Buoys, Breakers, Tide Reviews, Foam Insights, Data Sources, Admin)
+- Initiatives list row click → GOV-V1-06
+- Workspace tabs navigate GOV-V1-06..12
+- From GOV-V1-07 (Currents) click “Why this confidence?” opens right Foam panel expanded (simulate)
+- From GOV-V1-15 Buoys row click → GOV-V1-09
+- From GOV-V1-16 Breakers row click → GOV-V1-17
+- From GOV-V1-18 Open Tide Pack → GOV-V1-19
+- GOV-V1-19 Next/Prev cycles through 4–6 initiatives
+- From GOV-V1-20 “View impacted initiatives” → GOV-V1-04 with filters applied
+- From GOV-V1-24 “Create Confirm/Correct” → GOV-V1-13
+- Include modals with “Confirm” buttons and toast messages; after confirm, return to originating screen.
+
+STATES TO INCLUDE (AT LEAST ONE EXAMPLE EACH)
+- Empty: no buoys, no breakers, no evidence
+- Loading skeleton for tables/cards
+- Error toast: connector degraded
+- “Pending approval” state for manual override
+- “Transcript unavailable” state with fallback prompt
+
+DELIVERABLE QUALITY
+- Use component instances for repeated UI
+- Maintain consistent naming: frames “GOV-V1-XX”
+- Ensure no dead ends: every screen has a nav path back
+- Keep language executive-friendly; Wave terms visible but paired with clarity where needed (e.g., “Buoys (Risks & Alerts)”).
